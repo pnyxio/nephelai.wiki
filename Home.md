@@ -1,5 +1,3 @@
-Nephelai (Νεφέλαι) is the code project supporting the Pnyx Trade Network. 
-
 # pnyx.io (Πνύξ)
 
 "the Athenians gathered on the Pnyx to host their popular assemblies, thus making the hill one of the earliest and most important sites in the creation of democracy"
@@ -139,24 +137,125 @@ Initially, a transaction is just a proposal to update the ledger. It represents 
 
 ![alt text](https://docs.corda.net/head/_images/uncommitted_tx.png " ")
 
+Upon commitment
+*  The transaction's inputs are marked as historic, and cannot be used in any future transactions
+* The transaction's outputs become part of the current state of the ledger
 
+![alt text](https://docs.corda.net/head/_images/committed_tx.png " ")
 
 #### Flows
+* Flows automate the process of agreeing ledger updates
+* Communication between nodes only occurs in the context of these flows, and is point-to-point
+
+Built-in flows are provided to automate common tasks
+* Notarising and recording a transaction
+* Gathering signatures from counterparty nodes
+* Verifying a chain of transactions
+* Flows may last days, across node restarts and even upgrades.
+
+![alt text](https://docs.corda.net/head/_images/flow-sequence.png " ")
+
 
 #### Consensus
+*  To be committed, transactions must achieve both validity and uniqueness consensus
+* Validity consensus requires contractual validity of the transaction and all its dependencies (walking the chain)
+* Uniqueness consensus prevents double-spends
+
+![alt text](https://docs.corda.net/head/_images/validation-consensus.png " ")
 
 #### Notaries
+* Notaries prevent “double-spends”
+* Notaries may optionally also validate transactions
+* A network can have several notaries, each running a different consensus algorithm
 
 #### Time-windows
+* If a transaction includes a time-window, it can only be committed during that window
+* The notary is the timestamping authority, refusing to commit transactions outside of that window
+* Time-windows can have a start and end time, or be open at either end
 
 #### Oracles
-
+* A fact can be included in a transaction as part of a command
+* An oracle is a service that will only sign the transaction if the included fact is true
+* . Providing any additional transaction data to the oracle would constitute a privacy leak. Similarly, a non-validating notary only needs to see a transaction’s input states.
+  To combat this, the transaction proposer(s) uses a Merkle tree to “tear off” any parts of the transaction that the oracle/notary doesn’t need to see before presenting it to them for signing
 #### Nodes
+* A node is JVM run-time with a unique network identity running the Corda software
+
+The node has two interfaces with the outside world:
+* A network layer, for interacting with other nodes
+* RPC, for interacting with the node’s owner
+* The node’s functionality is extended by installing CorDapps in the plugin registry
+
+The core elements of the architecture are:
+
+* A persistence layer for storing data
+* A network interface for interacting with other nodes
+* An RPC interface for interacting with the node’s owner
+* A service hub for allowing the node’s flows to call upon the node’s other services
+* A cordapp interface and provider for extending the node by installing CorDapps
+
+The persistence layer has two parts:
+
+* The vault, where the node stores any relevant current and historic states
+* The storage service, where it stores transactions, attachments and flow checkpoints
+
+Internally, the node has access to a rich set of services that are used during flow execution to coordinate ledger updates. The key services provided are:
+
+* Information on other nodes on the network and the services they offer
+* Access to the contents of the vault and the storage service
+* Access to, and generation of, the node’s public-private keypairs
+* Information about the node itself
+* The current time, as tracked by the node
+
+The node also has several CorDapps installed by default to handle common tasks such as:
+
+* Retrieving transactions and attachments from counterparties
+* Upgrading contracts
+* Broadcasting agreed ledger updates for recording by counterparties
 
 #### Tradeoffs
+* Permissioned networks are better suited for financial use-cases
+* Point-to-point communication allows information to be shared need-to-know
+* A UTXO model allows for more transactions-per-second
+* Having permissioned networks, meaning that participants are aware of who they are dealing with in every single transaction
+* All code contracts are backed by a legal document describing the contract’s intended behavior which can be relied upon to resolve conflicts
+* Standard JVM programming languages for the development of CorDapps
+* Existing SQL databases
+* Existing message queue implementations
+
+### Interoperability Zones
+Corda operates in larger networks that we call interoperability	zones. Such	networks are able to transact between any nodes	
+in a point-to-point	manner. The	root of trust in an interoperability zone is the certificate authority’s root.
+Corda uses this	technical reality to create a global interoperability zone. Only Corda achieves	this while retaining all
+the privacy characteristics businesses demand.
+
+### Business Networks
+Within these zones business networks can form to create logical groupings of entities. Such 
+networks can be governed by a set of rules and managed by business network operators.
+Network operators can control membership. They can also enforce rules such as particular 
+conditions for dispute resolution, determine what contracts are agreed upon, which notaries to 
+utilize or other conditions that ensure conformity to the conditions of the operator.
+Only Corda allows the nodes that participate in business networks to interoperate with nodes in 
+the interoperability zone that are outside of these business networks. All other solutions trap 
+their assets in the business networks due to the nature of their consensus mechanism and 
+ledger design. Indeed, some solutions go even further and trap assets in subsets of their 
+business networks.
+
+### Oracles as Information Service Providers
+In this open, interoperable network, transactions will require information to be provided to 
+them in a verifiable manner. Verifiable and immutable data allows the smart contracts to 
+execute in a deterministic manner. Such information can be provided by operators of Corda 
+nodes in a capacity we call Oracles. Oracles provide information such as interest rates, 
+exchange rates or any other information that forms a component of a contract. The information 
+provided is signed ensuring the parties to the transaction can verify its source. It is immutable
+giving the assurance both during the transaction, and in case of later audit or dispute, that it 
+has remained untampered. Oracles operate in a commercial manner that assures they can 
+receive payment for their services.  Oracle providers can deploy their Oracle services into one 
+interoperability zone and service all business networks within that zone.  This provides a simple 
+way for providers to capture a large opportunity with a fixed effort.
 
 
-
+## Pnyx
 
 
 
