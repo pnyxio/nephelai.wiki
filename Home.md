@@ -255,8 +255,6 @@ interoperability zone and service all business networks within that zone.  This 
 way for providers to capture a large opportunity with a fixed effort.
 
 
-## Pnyx
-
 
 
 
