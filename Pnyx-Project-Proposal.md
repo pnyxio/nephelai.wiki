@@ -6,8 +6,10 @@ asdasd
 
 
 # Pnyx Project Proposal
-asdas [1]
+saaaaaaaaa [1]
 # Pnyx Project Proposal
+
+Example [[TPL]](#TPL) ... 
 # Pnyx Project Proposal
 # Pnyx Project Proposal
 # Pnyx Project Proposal
@@ -59,6 +61,9 @@ asdas [1]
 [1]: http://www.example.com/link1
 babaciu
 # Pnyx Project Proposal
+#### Notes ... 
+<a name="TPL" href="http://www.foo.com">TPL TPL</a> footnote template
+
 # Pnyx Project Proposal
 # Pnyx Project Proposal
 # Pnyx Project Proposal
